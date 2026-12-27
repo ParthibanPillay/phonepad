@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>PhonePad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home" class="screen">
+  <h1>PhonePad</h1>
+  <p>Open PhonePad on your computer, then scan the code it shows.</p>
+  <button id="scan" class="primary">Scan QR code</button>
+  <button id="again" class="secondary" hidden>Reconnect to last computer</button>
+  <details>
+    <summary>Type the code instead</summary>
+    <form id="manual">
+      <input id="typed" aria-label="Code from the computer" placeholder="phonepad://…" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <button class="secondary">Connect</button>
+    </form>
+  </details>
+  <p id="message" role="alert"></p>
+</section>
+
+<section id="scanning" class="screen" hidden>
+  <div class="frame"></div>
+  <p>Point the camera at the code on your computer</p>
+  <button id="cancel" class="secondary">Cancel</button>
+</section>
+
+<section id="pad" hidden>
+  <div class="ctl wide" data-id="l2" data-t="0" style="--x:11;--y:10" role="button" aria-label="L2">L2</div>
+  <div class="ctl wide" data-id="l1" data-b="4" style="--x:11;--y:26" role="button" aria-label="L1">L1</div>
+  <div class="ctl wide" data-id="r2" data-t="1" style="--x:89;--y:10" role="button" aria-label="R2">R2</div>
+  <div class="ctl wide" data-id="r1" data-b="5" style="--x:89;--y:26" role="button" aria-label="R1">R1</div>
+
+  <div class="ctl cluster" data-id="dpad" style="--x:15;--y:56" role="group" aria-label="Directional pad">
+    <span data-b="11" class="up">▲</span><span data-b="12" class="down">▼</span>
+    <span data-b="13" class="left">◀</span><span data-b="14" class="right">▶</span>
+  </div>
+  <div class="ctl cluster" data-id="face" style="--x:85;--y:56" role="group" aria-label="Action buttons">
+    <span data-b="3" class="up" role="button" aria-label="Triangle">△</span>
+    <span data-b="0" class="down" role="button" aria-label="Cross">✕</span>
+    <span data-b="2" class="left" role="button" aria-label="Square">□</span>
+    <span data-b="1" class="right" role="button" aria-label="Circle">○</span>
+  </div>
+
+  <div class="ctl small" data-id="share" data-b="6" style="--x:37;--y:14" role="button">SHARE</div>
+  <div class="ctl small" data-id="options" data-b="7" style="--x:63;--y:14" role="button">OPTIONS</div>
+  <div class="ctl home" data-id="home" data-b="8" style="--x:50;--y:56" role="button" aria-label="Home">⌂</div>
+
+  <div class="ctl stick" data-id="ls" data-stick="0" style="--x:34;--y:78" aria-label="Left stick"><i></i></div>
+  <div class="ctl stick" data-id="rs" data-stick="1" style="--x:66;--y:78" aria-label="Right stick"><i></i></div>
+  <div class="ctl small" data-id="l3" data-b="9" style="--x:13;--y:91" role="button">L3</div>
+  <div class="ctl small" data-id="r3" data-b="10" style="--x:87;--y:91" role="button">R3</div>
+
+  <button id="menu" aria-label="Customise controller">Edit</button>
+  <p id="status" role="status"></p>
+
+  <div id="editor" hidden>
+    <p id="selected">Drag to move. Tap a control to resize it.</p>
+    <div>
+      <button data-edit="smaller">Smaller</button>
+      <button data-edit="bigger">Bigger</button>
+      <button data-edit="opacity"></button>
+      <button data-edit="haptic"></button>
+      <button data-edit="rumble"></button>
+      <button data-edit="reset">Reset</button>
+      <button data-edit="leave">Disconnect</button>
+      <button data-edit="done" class="primary">Done</button>
+    </div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

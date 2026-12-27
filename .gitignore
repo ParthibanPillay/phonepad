@@ -1,0 +1,5 @@
+/target
+/desktop/gen
+/mobile/gen
+*.keystore
+*.jks

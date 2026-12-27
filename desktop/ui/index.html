@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhonePad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <figure>
+    <div id="qr" role="img" aria-label="QR code to connect your phone"></div>
+    <figcaption>
+      <details><summary>Can't scan? Show the code</summary><code id="code"></code></details>
+    </figcaption>
+  </figure>
+
+  <section>
+    <p class="brand">PhonePad</p>
+    <h1>Scan to play</h1>
+    <ol>
+      <li>Put your phone on the same Wi-Fi as this computer.</li>
+      <li>Open PhonePad on the phone and tap <b>Scan QR code</b>.</li>
+      <li>Turn the phone sideways and start your game.</li>
+    </ol>
+
+    <label for="network">Connect through</label>
+    <select id="network"></select>
+    <p class="hint">Using Bluetooth? Turn on Bluetooth tethering on the phone, pair this computer, then pick the Bluetooth network here.</p>
+
+    <div class="players">
+      <ul id="slots" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
+      <p id="players" role="status">Waiting for a phone</p>
+    </div>
+
+    <p id="error" role="alert" hidden></p>
+    <p id="keyboard" class="hint" hidden>On macOS the controller presses keys: left stick W A S D, right stick I J K L, d-pad arrows,
+      ✕ Space, ○ X, □ Z, △ C, L1 Q, R1 E, L2 Shift, R2 F, L3 V, R3 B, Share Tab, Options Esc. Allow PhonePad under Accessibility.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

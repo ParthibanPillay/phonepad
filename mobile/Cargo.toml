@@ -1,0 +1,22 @@
+[package]
+name = "phonepad-mobile"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "phonepad_mobile_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dev-dependencies]
+phonepad-core = { path = "../core" }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tungstenite = "0.30"
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-barcode-scanner = "2"
+tauri-plugin-haptics = "2"

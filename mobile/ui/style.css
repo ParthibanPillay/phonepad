@@ -1,0 +1,49 @@
+:root { --orange: #ff8000; --black: #0b0b0c; --key: #1d1d21; --text: #f4f1ec; --muted: #a8a39b; --opacity: 1; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--black); color: var(--text); font: 600 15px/1.4 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; border: 0; border-radius: 10px; min-height: 48px; padding: 0 20px; background: var(--key); }
+input { user-select: text; -webkit-user-select: text; width: min(70vw, 340px); border: 1px solid #3a3a40; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.primary { background: var(--orange); color: var(--black); }
+.secondary { border: 1px solid var(--orange); }
+
+.screen { height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; padding: 16px; text-align: center; }
+h1 { color: var(--orange); font-size: 34px; font-weight: 800; line-height: 1.1; }
+summary { min-height: 44px; padding-top: 10px; color: var(--muted); }
+form { display: flex; gap: 8px; }
+#message:not(:empty) { max-width: 46ch; border: 1px solid var(--orange); border-radius: 8px; padding: 8px 12px; }
+
+/* The camera is drawn behind the web view while scanning. */
+html.scan, html.scan body { background: transparent; }
+.frame { width: 52vmin; aspect-ratio: 1; border: 4px solid var(--orange); border-radius: 20px; box-shadow: 0 0 0 100vmax #0009; }
+#scanning p, #scanning button { position: relative; }
+#scanning button { background: var(--black); }
+
+#pad { position: fixed; inset: 0; margin: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); touch-action: none; }
+.ctl { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%) scale(var(--s, 1)); opacity: var(--opacity); touch-action: none; }
+.wide, .small, .home, .cluster span { display: flex; align-items: center; justify-content: center; background: var(--key); border: 1.5px solid #34343a; }
+.wide { width: 18vw; height: 13vmin; border-radius: 3vmin; font-size: 4vmin; }
+.small { min-width: 12vmin; height: 12vmin; padding: 0 2vmin; border-radius: 6vmin; font-size: 3vmin; }
+.home { width: 13vmin; height: 13vmin; border-radius: 50%; font-size: 6vmin; color: var(--orange); }
+.cluster { width: 41vmin; height: 41vmin; }
+.cluster span { position: absolute; width: 14vmin; height: 14vmin; border-radius: 50%; font-size: 7.5vmin; line-height: 1; }
+.cluster[data-id=dpad] span { border-radius: 2.5vmin; font-size: 4.5vmin; }
+.up { left: 13.5vmin; top: 0; } .down { left: 13.5vmin; bottom: 0; }
+.left { left: 0; top: 13.5vmin; } .right { right: 0; top: 13.5vmin; }
+/* Shape and colour both identify the action buttons. */
+[aria-label=Triangle] { color: #4cd3a5; } [aria-label=Cross] { color: #8fb4ff; }
+[aria-label=Square] { color: #e99bd6; } [aria-label=Circle] { color: #ff7b7b; }
+.stick { width: 30vmin; height: 30vmin; border-radius: 50%; background: var(--key); border: 1.5px solid #34343a; }
+.stick i { position: absolute; left: 24%; top: 24%; width: 52%; height: 52%; border-radius: 50%; background: #45454d; border: 2px solid var(--orange); pointer-events: none; }
+.on, .stick.on i { background: var(--orange) !important; color: var(--black) !important; }
+.stick.on { background: var(--key) !important; }
+
+#menu { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); min-height: 44px; background: transparent; color: var(--muted); }
+#status { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); color: var(--muted); font-size: 13px; white-space: nowrap; pointer-events: none; }
+#editor { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(76vw, 520px); background: var(--black); border: 2px solid var(--orange); border-radius: 14px; padding: 12px; text-align: center; z-index: 2; }
+#editor div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+#editor button { padding: 0 14px; }
+.editing .ctl { outline: 1px dashed var(--muted); }
+.editing .ctl.selected { outline: 3px solid var(--orange); }
+.editing #menu { display: none; }

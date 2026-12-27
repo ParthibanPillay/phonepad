@@ -1,0 +1,18 @@
+[package]
+name = "phonepad-desktop"
+version = "1.0.0"
+edition = "2024"
+
+[[bin]]
+name = "phonepad"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+if-addrs = "0.13"
+phonepad-core = { path = "../core" }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }

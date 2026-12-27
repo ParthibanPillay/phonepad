@@ -1,0 +1,26 @@
+:root { --orange: #ff8000; --black: #0b0b0c; --panel: #17171a; --text: #f4f1ec; --muted: #a8a39b; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--black); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { min-height: 100vh; display: grid; grid-template-columns: minmax(300px, 1fr) 1fr; }
+figure { background: var(--orange); color: var(--black); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; }
+#qr { width: min(100%, 320px); aspect-ratio: 1; background: #fff; border-radius: 16px; overflow: hidden; }
+#qr svg { display: block; width: 100%; height: 100%; }
+figcaption { width: min(100%, 320px); text-align: center; font-weight: 600; }
+summary { cursor: pointer; min-height: 32px; }
+code { display: block; user-select: all; word-break: break-all; font-size: 13px; margin-top: 6px; }
+section { padding: 36px 40px; align-self: center; }
+.brand { color: var(--orange); font-weight: 800; }
+h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 4px 0 20px; }
+ol { padding-left: 20px; margin-bottom: 26px; }
+li::marker { color: var(--orange); font-weight: 700; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+select { width: 100%; min-height: 40px; padding: 0 10px; background: var(--panel); color: var(--text); border: 1px solid #3a3a40; border-radius: 8px; font: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+figure :focus-visible { outline-color: var(--black); }
+.hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.players { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+#slots { display: flex; gap: 6px; list-style: none; }
+#slots li { width: 22px; height: 8px; border-radius: 4px; background: #34343a; }
+#slots li.on { background: var(--orange); }
+#error { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--orange); border-radius: 8px; }
+[hidden] { display: none !important; }
