@@ -66,10 +66,14 @@ jobs:
       # GTK headers are needed to run the host tests of the mobile crate.
       - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev
       - run: cargo test -p phonepad-mobile
-      - working-directory: mobile
+      - name: Generate Android project
+        working-directory: mobile
         run: |
           npx --yes @tauri-apps/cli@2 android init --ci
           ./android/setup.sh
+      - name: Build APK
+        working-directory: mobile
+        run: |
           if [ -n "$KEYSTORE_B64" ]; then
             npx --yes @tauri-apps/cli@2 android build --apk --target aarch64 armv7
           else
