@@ -48,9 +48,10 @@ The QR code carries a random key, new each time the PC app starts. Traffic is no
 Android needs the SDK and NDK:
 
     cd mobile
-    npx @tauri-apps/cli@2 android init
+    npm install
+    npm run tauri android init
     ./android/setup.sh
-    npx @tauri-apps/cli@2 android dev
+    npm run tauri android dev
 
 ## Releasing
 

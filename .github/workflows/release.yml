@@ -69,16 +69,17 @@ jobs:
       - name: Generate Android project
         working-directory: mobile
         run: |
-          npx --yes @tauri-apps/cli@2 android init --ci
+          npm install
+          npm run tauri -- android init --ci
           ./android/setup.sh
       - name: Build APK
         working-directory: mobile
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            npx --yes @tauri-apps/cli@2 android build --apk --target aarch64 armv7
+            npm run tauri -- android build --apk --target aarch64 armv7
           else
             # Debug builds are signed with a throwaway key: fine for testing, not for distribution.
-            npx --yes @tauri-apps/cli@2 android build --apk --debug --target aarch64 armv7
+            npm run tauri -- android build --apk --debug --target aarch64 armv7
           fi
       - name: Collect and sign
         working-directory: mobile
