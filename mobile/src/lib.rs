@@ -107,6 +107,12 @@ pub fn run() {
 mod tests {
     use super::*;
 
+    /// The app's CSP silently drops inline styles, which once stacked every control in a corner.
+    #[test]
+    fn ui_has_no_inline_styles() {
+        assert!(!include_str!("../ui/index.html").contains("style=\""));
+    }
+
     /// The phone's connection code against the real PC server: `cargo test -p phonepad-mobile -- --ignored`
     #[test]
     #[ignore = "needs write access to /dev/uinput and a local network"]

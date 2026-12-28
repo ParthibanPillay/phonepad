@@ -11,7 +11,7 @@ const fresh = () => ({ layout: {}, haptic: 2, opacity: 0, rumble: true });
 let settings = fresh();
 try { settings = { ...settings, ...JSON.parse(localStorage.getItem('settings')) }; } catch { /* keep defaults */ }
 const save = () => localStorage.setItem('settings', JSON.stringify(settings));
-const defaults = new Map(controls.map(c => [c, [+c.style.getPropertyValue('--x'), +c.style.getPropertyValue('--y')]]));
+const defaults = new Map(controls.map(c => [c, [+c.dataset.x, +c.dataset.y]]));
 
 function apply() {
   for (const c of controls) {
