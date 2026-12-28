@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>PhonePad: your phone is the controller</title>
+<meta name="description" content="Use an Android phone as a game controller for your computer, over your local network.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="28" height="28">PhonePad</a>
+  <nav aria-label="Sections">
+    <a href="#play">How to play</a>
+    <a href="#controller">Controller</a>
+    <a href="#download">Download</a>
+    <a href="#built">How it was built</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <div>
+    <h1>Your phone is the controller</h1>
+    <p class="lead">Scan the code on your computer and your Android phone becomes a gamepad, over your own network.</p>
+    <p class="actions">
+      <a class="button primary" href="#download">Download</a>
+      <a class="button" href="https://github.com/ParthibanPillay/phonepad">View code</a>
+    </p>
+    <p class="note">For Windows, Linux and macOS.</p>
+  </div>
+  <figure class="phone">
+    <img src="controller.png" width="1830" height="824" alt="The PhonePad controller screen: shoulder buttons, directional pad, action buttons, a large FIRE button, and MOVE and AIM stick areas">
+  </figure>
+</section>
+
+<section id="play" class="wrap">
+  <h2>Scan, then play</h2>
+  <ol class="steps">
+    <li><h3>Open PhonePad on your computer</h3><p>It shows a QR code with a new random key each time it starts.</p></li>
+    <li><h3>Scan it with your phone</h3><p>Both need to be on the same network. Bluetooth tethering works too, with more delay.</p></li>
+    <li><h3>Start your game</h3><p>On Windows and Linux the game sees an Xbox 360 gamepad, so there is nothing to map.</p></li>
+  </ol>
+</section>
+
+<section id="controller" class="wrap">
+  <h2>Laid out for thumbs, not copied from a gamepad</h2>
+  <div class="feature">
+    <svg viewBox="0 270 900 554" role="img" aria-label="The movement stick area with the directional pad above it"><image href="controller.png" width="1830" height="824"/></svg>
+    <div><h3>The stick comes to your thumb</h3><p>Touch anywhere in the move or aim area and the stick appears there. You never look down to find its centre.</p></div>
+  </div>
+  <div class="feature flip">
+    <svg viewBox="930 270 900 554" role="img" aria-label="The FIRE button beside the four action buttons"><image href="controller.png" width="1830" height="824"/></svg>
+    <div><h3>Fire and aim with one thumb</h3><p>Hold FIRE to shoot, then slide the same thumb to aim. Choose low, medium or high aim sensitivity. R2 stays in the corner for your index finger.</p></div>
+  </div>
+  <div class="feature">
+    <svg viewBox="600 0 630 260" role="img" aria-label="The Create, Home and Options buttons above the Edit control"><image href="controller.png" width="1830" height="824"/></svg>
+    <div><h3>Make it yours</h3><p>Tap Edit to move and resize any control, set its opacity, and choose how strongly the phone vibrates.</p></div>
+  </div>
+</section>
+
+<section id="download" class="wrap">
+  <h2>Download version 1.0.0</h2>
+  <p class="lead">You need the phone app and the app for your computer. This is an early test build.</p>
+  <ul class="downloads">
+    <li>
+      <div><h3>Android phone</h3><p>A debug build of about 239 MB. Android will ask you to allow the install.</p></div>
+      <p><a class="button primary" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad-debug.apk">APK</a></p>
+    </li>
+    <li>
+      <div><h3>Windows</h3><p>Install the <a href="https://github.com/nefarius/ViGEmBus/releases">ViGEmBus driver</a> once (its author no longer maintains it) and allow PhonePad through the firewall. Unsigned installer.</p></div>
+      <p><a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad_1.0.0_x64-setup.exe">Setup .exe</a> <a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad_1.0.0_x64_en-US.msi">.msi</a></p>
+    </li>
+    <li>
+      <div><h3>Linux</h3><p>The .deb and .rpm set up gamepad permission; reconnect or reboot once. With the AppImage, follow the <a href="https://github.com/ParthibanPillay/phonepad#setup">setup steps</a>. If a firewall is on, allow TCP port 8000.</p></div>
+      <p><a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad_1.0.0_amd64.deb">.deb</a> <a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad-1.0.0-1.x86_64.rpm">.rpm</a> <a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad_1.0.0_amd64.AppImage">AppImage</a></p>
+    </li>
+    <li>
+      <div><h3>macOS</h3><p>The phone acts as keyboard keys, without rumble. Allow PhonePad under Accessibility, and open it the first time with right-click, Open.</p></div>
+      <p><a class="button" href="https://github.com/ParthibanPillay/phonepad/releases/download/v1.0.0/PhonePad_1.0.0_universal.dmg">.dmg</a></p>
+    </li>
+  </ul>
+</section>
+
+<section id="built" class="wrap">
+  <h2>How it was built</h2>
+  <p class="lead">Two <a href="https://tauri.app">Tauri</a> apps with Rust underneath. The phone sends 8 bytes of input over a WebSocket, and the computer turns them into a virtual gamepad and sends rumble back.</p>
+  <h3>What testing changed</h3>
+  <dl class="fixes">
+    <dt>Every button landed in one corner</dt>
+    <dd>The app’s security policy was silently dropping the inline styles that positioned them. Positions moved to data attributes, so the policy stayed strict.</dd>
+    <dt>A PlayStation layout was hard to play on glass</dt>
+    <dd>After a session of Left 4 Dead 2, the sticks became floating areas and FIRE moved under the aiming thumb.</dd>
+  </dl>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><a href="https://github.com/ParthibanPillay/phonepad">Source code on GitHub</a></p>
+  <p>Traffic between phone and computer is not encrypted: use networks you trust.</p>
+  <p>PhonePad is not affiliated with Sony or Microsoft.</p>
+</footer>
+</body>
+</html>
