@@ -31,6 +31,18 @@ html.scan, html.scan body { background: transparent; }
 .cluster[data-id=dpad] span { border-radius: 2.5vmin; font-size: 4.5vmin; }
 .up { left: 13.5vmin; top: 0; } .down { left: 13.5vmin; bottom: 0; }
 .left { left: 0; top: 13.5vmin; } .right { right: 0; top: 13.5vmin; }
+.cluster[data-id=dpad] { width: 34vmin; height: 34vmin; }
+.cluster[data-id=dpad] span { width: 11.5vmin; height: 11.5vmin; }
+[data-id=dpad] .up, [data-id=dpad] .down { left: 11.25vmin; }
+[data-id=dpad] .left, [data-id=dpad] .right { top: 11.25vmin; }
+.fire { width: 24vmin; height: 24vmin; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--key); border: 3px solid var(--orange); font-size: 5vmin; font-weight: 800; }
+/* Touch anywhere in an area and its stick appears under the thumb. */
+.zone { position: absolute; top: 42%; bottom: 2%; width: 48%; display: flex; align-items: flex-end; padding: 1vmin 3vmin; border: 1px dashed #34343a; border-radius: 4vmin; color: var(--muted); font-size: 3vmin; opacity: var(--opacity); touch-action: none; }
+.move { left: 1%; } .aim { right: 1%; justify-content: flex-end; }
+.stick { pointer-events: none; }
+.stick:not(.on) { opacity: calc(var(--opacity) * 0.5); }
+.editing .stick { pointer-events: auto; opacity: var(--opacity); }
+.editing .zone { display: none; }
 /* Shape and colour both identify the action buttons. */
 [aria-label=Triangle] { color: #4cd3a5; } [aria-label=Cross] { color: #8fb4ff; }
 [aria-label=Square] { color: #e99bd6; } [aria-label=Circle] { color: #ff7b7b; }
@@ -39,7 +51,7 @@ html.scan, html.scan body { background: transparent; }
 .on, .stick.on i { background: var(--orange) !important; color: var(--black) !important; }
 .stick.on { background: var(--key) !important; }
 
-#menu { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); min-height: 44px; background: transparent; color: var(--muted); }
+#menu { position: absolute; left: 50%; top: 17%; transform: translateX(-50%); min-height: 44px; background: transparent; color: var(--muted); }
 #status { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); color: var(--muted); font-size: 13px; white-space: nowrap; pointer-events: none; }
 #editor { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(76vw, 520px); background: var(--black); border: 2px solid var(--orange); border-radius: 14px; padding: 12px; text-align: center; z-index: 2; }
 #editor div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
